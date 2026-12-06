@@ -201,6 +201,10 @@
     <div class="callout strong">
       <p><strong>Order matters.</strong> Run Layer C (manual export) before anything else. It is our insurance copy of the full history, and it must be done while the chats are still on the phone untouched.</p>
     </div>
+
+    <div class="callout">
+      <p><strong>CRM-agnostic by design.</strong> The CRM choice is still open, and building our own is on the table. So all three layers land first in a neutral message store we control: one table of normalised messages, one of contacts. Whatever CRM we pick or build later reads from that store. Nothing about the capture work has to wait on the CRM decision, and nothing gets redone if the CRM changes.</p>
+    </div>
   </section>
 
   <!-- 3. The plan -->
@@ -217,7 +221,7 @@
           <li>Confirm the two numbers and who owns each phone and Meta login.</li>
           <li>Get written consent from Mohit and Shari to share their business chat history and ongoing messages with the CRM.</li>
           <li>Decide how contacts are informed. A short line in the WhatsApp Business profile or an auto-reply is the simplest route.</li>
-          <li>Pick the CRM of record and the retention rule for message data.</li>
+          <li>Set the retention rule for message data. The CRM choice can stay open; see Decision 1.</li>
         </ul>
       </div>
     </div>
@@ -275,12 +279,13 @@
     <div class="phase">
       <div class="n">5</div>
       <div>
-        <h3>Connect the feed to the CRM (Layer A)</h3>
+        <h3>Land the feed in a neutral message store (Layer A)</h3>
         <div class="who">Owner: Rikuo / ScaleForge automation</div>
         <ul>
           <li>Point the partner's webhooks at a middleware layer (n8n is already in the workspace) that normalises each message: contact phone, direction, timestamp, text, media reference, source number.</li>
-          <li>Match or create the CRM contact by phone number. Append each message to that contact's timeline.</li>
+          <li>Write every message to our own store (a simple database with a <code>messages</code> table and a <code>contacts</code> table). This is the source of truth, independent of any CRM.</li>
           <li>Handle the history webhooks the same way, tagging them as "backfill" so reporting can tell live from historical.</li>
+          <li>Add a CRM sync step only once the CRM is chosen. If we build our own CRM, this store becomes its conversation layer directly. If we buy one, the sync step pushes to its API.</li>
         </ul>
       </div>
     </div>
@@ -292,7 +297,7 @@
         <div class="who">Owner: Rikuo / ScaleForge automation</div>
         <ul>
           <li>Parse the exported .txt files into a clean CSV: date, time, sender, message. Strip system lines.</li>
-          <li>Import into the CRM against the matching contacts, tagged "historical import". De-duplicate anything that overlaps the Coexistence sync.</li>
+          <li>Load into the same message store against the matching contacts, tagged "historical import". De-duplicate anything that overlaps the Coexistence sync.</li>
         </ul>
       </div>
     </div>
@@ -303,7 +308,7 @@
         <h3>Validate, then operate</h3>
         <div class="who">Owner: Rikuo</div>
         <ul>
-          <li>Spot-check ten conversations end to end: phone → partner → CRM. Confirm counts, timestamps and direction.</li>
+          <li>Spot-check ten conversations end to end: phone → partner → message store (→ CRM once connected). Confirm counts, timestamps and direction.</li>
           <li>Set operating rules: phones stay active (a primary device idle for about 14 days gets disconnected), app messages stay free, Cloud API-sent messages are billed by Meta.</li>
           <li>Review access and retention quarterly.</li>
         </ul>
@@ -322,7 +327,7 @@
         <tr><td>Sync is one-time, 24-hour window</td><td>A failed sync means offboard and redo</td><td>Pilot with one number; keep the app open during sync</td></tr>
         <tr><td>Group chats are not synced</td><td>Any customer groups are missed</td><td>Export groups manually if they matter</td></tr>
         <tr><td>Media IDs only for last 14 days</td><td>Older photos and documents arrive as text placeholders</td><td>Keep the phone backup; export key media by hand</td></tr>
-        <tr><td>Partner required</td><td>Adds a vendor and a monthly cost</td><td>Choose one with a native CRM connector to avoid custom code</td></tr>
+        <tr><td>Partner required</td><td>Adds a vendor and a monthly cost</td><td>Choose one with raw webhook access so the feed is not tied to any one CRM</td></tr>
         <tr><td>Device inactivity disconnects the number</td><td>Feed stops silently</td><td>Monitor the <code>account_update</code> webhook and alert on disconnect</td></tr>
         <tr><td>Advanced Chat Privacy can block exports</td><td>Layer C fails for those chats</td><td>Check the setting on each phone before exporting</td></tr>
         <tr><td>Privacy and consent</td><td>Staff and customer messages become CRM data</td><td>Phase 0 consent, profile notice, retention rule, restricted CRM access</td></tr>
@@ -335,8 +340,8 @@
     <div class="num">05</div>
     <h2>Decisions needed before we start</h2>
     <ol class="decisions">
-      <li><b>Which CRM is the system of record?</b> Apollo is connected to the workspace today. If it stays, we check its WhatsApp options first. If not, name the target.</li>
-      <li><b>Which Solution Partner?</b> Shortlist on Coexistence support and CRM fit. Rikuo to approve.</li>
+      <li><b>Which CRM, or build our own?</b> Tentative for now, and that is fine. The capture layers and the message store do not depend on it. Three paths stay open: adopt an existing CRM (Apollo is connected to the workspace today), build a KASAMA® CRM on top of the message store, or run the store standalone until the choice is clear.</li>
+      <li><b>Which Solution Partner?</b> Shortlist on Coexistence support and raw webhook access. Because the CRM is undecided, prefer a partner that exposes raw message webhooks over one that only offers a built-in CRM connector.</li>
       <li><b>Who owns the Meta Business Portfolio?</b> It should sit under KASAMA®, not a personal account.</li>
       <li><b>Consent and notice wording.</b> One paragraph for Mohit and Shari, one line for the WhatsApp Business profile.</li>
       <li><b>Timeline.</b> Phases 0–2 can run this week. Phase 4 should wait until the partner is signed and the exports are done.</li>
