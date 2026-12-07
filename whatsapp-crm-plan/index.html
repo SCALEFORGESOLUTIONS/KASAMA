@@ -7,13 +7,13 @@
 <meta name="description" content="KASAMA® internal plan for capturing WhatsApp messages from team numbers into a CRM: verified Meta capabilities, three capture layers, phased rollout.">
 <style>
   :root{
-    --ink:#0F1626;        /* deep navy, hero ground */
+    --ink:#0F1626;
     --charcoal:#1B2233;
-    --paper:#FAFAF7;      /* warm white */
+    --paper:#FAFAF7;
     --text:#1A1D24;
     --muted:#5C6270;
     --line:#E3E1DA;
-    --gold:#D9A520;       /* KASAMA® Capital gold accent */
+    --gold:#D9A520;
     --gold-deep:#B8880F;
     --purple:#5B2C8A;
     --blue:#1F6FBF;
@@ -30,7 +30,6 @@
   a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(31,111,191,.35)}
   a:hover{border-bottom-color:var(--blue)}
 
-  /* brand stripe: the four marks */
   .stripe{display:grid;grid-template-columns:repeat(4,1fr);height:6px}
   .stripe i{display:block}
   .stripe i:nth-child(1){background:var(--purple)}
@@ -122,106 +121,106 @@
     </div>
     <div class="tag">Internal · Operations · Draft for review</div>
     <h1>WhatsApp to CRM: high-level extraction plan</h1>
-    <p class="lede">How we capture WhatsApp conversations from Mohit's and Shari's numbers and feed them into the CRM. Covers what Meta actually allows, the three capture layers we will use, and the phased rollout.</p>
+    <p class="lede">Plan for capturing WhatsApp conversations from two team numbers (Mohit, Shari) and delivering them to a CRM. Covers the verified Meta capabilities, the three capture layers, the phased rollout, known limits, and open decisions.</p>
     <div class="meta">
       <span><b>Prepared for</b> Rikuo</span>
       <span><b>Date</b> 7 December 2026</span>
-      <span><b>Scope</b> Ongoing capture + historical backfill</span>
-      <span><b>Status</b> Draft v1</span>
+      <span><b>Scope</b> Ongoing capture and historical backfill</span>
+      <span><b>Status</b> Draft v1.2</span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- 1. The short answer -->
+  <!-- 1. Assessment -->
   <section id="verdict">
     <div class="num">01</div>
-    <h2>The short answer</h2>
-    <p>The suggested approach is close, with two corrections. Converting each number to a WhatsApp Business account is the right first step. The "built-in Meta app that scans the number" is really Meta's <strong>Coexistence</strong> flow, which connects a WhatsApp Business app number to the Cloud API through a Solution Partner. It does sync history, but only the last 180 days, only once, and never group chats.</p>
+    <h2>Assessment of the proposed approach</h2>
+    <p>The proposed approach was: convert each number to a WhatsApp Business number, then use a built-in Meta Business tool to scan the number and retrieve its messages. The approach is directionally correct. The mechanism Meta provides is called <strong>Coexistence</strong> (Embedded Signup for WhatsApp Business app users). It connects an existing WhatsApp Business app number to the Cloud API through a Meta Solution Partner, keeps the app in use, and synchronises recent history. Three constraints apply: history is limited to 180 days, the sync runs once, and group chats are excluded.</p>
 
     <table>
-      <thead><tr><th>Claim</th><th>Verdict</th><th>What Meta's documentation says</th></tr></thead>
+      <thead><tr><th>Claim</th><th>Verdict</th><th>Basis in Meta documentation</th></tr></thead>
       <tbody>
         <tr>
-          <td>Convert their number into a WhatsApp Business number</td>
+          <td>Convert the number to a WhatsApp Business number</td>
           <td><span class="pill ok">Correct</span></td>
-          <td>Required. Coexistence only works for numbers on the WhatsApp Business app, version 2.24.17 or higher. A personal WhatsApp number must be moved to the Business app first.</td>
+          <td>Required. Coexistence applies only to numbers on the WhatsApp Business app, version 2.24.17 or higher. A personal WhatsApp number must be moved to the Business app first.</td>
         </tr>
         <tr>
-          <td>Use a built-in Meta Business tool to "scan" the business number</td>
-          <td><span class="pill part">Partly</span></td>
-          <td>The real mechanism is Embedded Signup (Coexistence). The owner enters the number, receives a verification code inside WhatsApp, taps <em>Connect</em>, and confirms history sharing. Some partners present this as a QR scan. It must go through a Meta Solution Partner or Tech Provider, not Meta Business Suite alone.</td>
+          <td>Use a built-in Meta Business tool to scan the number</td>
+          <td><span class="pill part">Partly correct</span></td>
+          <td>The mechanism is Embedded Signup (Coexistence). The number owner enters the number, receives a verification code inside WhatsApp, taps <em>Connect</em>, and confirms history sharing. Some partners present this step as a QR scan. The flow is available only through a Meta Solution Partner or Tech Provider, not through Meta Business Suite alone.</td>
         </tr>
         <tr>
-          <td>That gives us the messages</td>
-          <td><span class="pill part">Partly</span></td>
-          <td>Yes for the last 180 days of one-to-one chats, synced once within 24 hours of onboarding. Groups are excluded. Media IDs only arrive for media sent in the last 14 days. Anything older than six months needs a manual export.</td>
+          <td>The messages become available after connection</td>
+          <td><span class="pill part">Partly correct</span></td>
+          <td>One-to-one chats from the last 180 days are synced once, within 24 hours of onboarding. Group chats are excluded. Media asset IDs are delivered only for media sent within the last 14 days. Older history requires manual export.</td>
         </tr>
         <tr>
-          <td>There is a tool that reads a number's full history on demand</td>
-          <td><span class="pill no">No</span></td>
-          <td>Chats are end-to-end encrypted. Meta cannot read or hand over message content. There is no bulk "scanner." Any vendor claiming one should be treated with caution.</td>
+          <td>A tool exists that reads a number's full history on demand</td>
+          <td><span class="pill no">Not available</span></td>
+          <td>WhatsApp chats are end-to-end encrypted. Meta cannot read or supply message content. No bulk history retrieval exists. Vendors claiming otherwise should be treated with caution.</td>
         </tr>
       </tbody>
     </table>
 
     <div class="callout">
-      <p><strong>Why this matters for the CRM.</strong> Coexistence gives us a permanent, automatic feed of every new message, plus the last six months, without taking WhatsApp away from Mohit or Shari. They keep using the app as normal. The CRM gets the same conversations in parallel.</p>
+      <p><strong>Implication.</strong> Coexistence provides a permanent, automatic feed of all new messages plus the most recent six months, without removing WhatsApp from the two team members. The app continues to work as normal. The CRM receives the same conversations in parallel.</p>
     </div>
   </section>
 
-  <!-- 2. Three capture layers -->
+  <!-- 2. Capture layers -->
   <section id="layers">
     <div class="num">02</div>
-    <h2>Three capture layers</h2>
-    <p>Because the scope is both ongoing capture and a full historical backfill, we need three mechanisms. Each covers a different time window.</p>
+    <h2>Capture architecture: three layers</h2>
+    <p>The scope requires both ongoing capture and a full historical backfill. No single mechanism covers both. Three layers are required, each addressing a different time window.</p>
 
     <div class="layers">
       <div class="layer">
         <div class="k">Layer A · Going forward</div>
         <h4>Live feed via Cloud API</h4>
-        <p>Every new inbound and outbound message arrives as a webhook the moment it is sent. This is the permanent CRM feed.</p>
-        <div class="how">Mechanism: Cloud API webhooks (<code>messages</code>, <code>smb_message_echoes</code>) → middleware → CRM.</div>
+        <p>Every new inbound and outbound message is delivered as a webhook at the time it is sent. This is the permanent feed.</p>
+        <div class="how">Mechanism: Cloud API webhooks (<code>messages</code>, <code>smb_message_echoes</code>) → middleware → message store.</div>
       </div>
       <div class="layer">
         <div class="k">Layer B · Last 180 days</div>
         <h4>Coexistence history sync</h4>
         <p>One-time automatic sync of the most recent six months of one-to-one chats and contacts, delivered in three phases within 24 hours of onboarding.</p>
-        <div class="how">Mechanism: <code>history</code> webhooks, phases 0–1, 1–90 and 90–180 days. One shot only.</div>
+        <div class="how">Mechanism: <code>history</code> webhooks, phases covering days 0–1, 1–90 and 90–180. Runs once per onboarding.</div>
       </div>
       <div class="layer">
-        <div class="k">Layer C · Older than 6 months</div>
+        <div class="k">Layer C · Older than 180 days</div>
         <h4>Manual export and import</h4>
-        <p>WhatsApp's per-chat <em>Export chat</em> produces a plain-text file. We parse it to CSV and import it into the CRM timeline.</p>
-        <div class="how">Mechanism: Export chat (.txt / .zip, roughly 40k most recent messages per chat) → parser → CRM import.</div>
+        <p>WhatsApp's per-chat <em>Export chat</em> function produces a plain-text file. The file is parsed to CSV and loaded into the message store.</p>
+        <div class="how">Mechanism: Export chat (.txt or .zip, approximately 40,000 most recent messages per chat) → parser → message store.</div>
       </div>
     </div>
 
     <div class="callout strong">
-      <p><strong>Order matters.</strong> Run Layer C (manual export) before anything else. It is our insurance copy of the full history, and it must be done while the chats are still on the phone untouched.</p>
+      <p><strong>Sequencing requirement.</strong> Layer C (manual export) must be completed before onboarding. The export is the only complete copy of the full history and must be taken while the chats remain on the device unchanged.</p>
     </div>
 
     <div class="callout">
-      <p><strong>CRM-agnostic by design.</strong> The CRM choice is still open, and building our own is on the table. So all three layers land first in a neutral message store we control: one table of normalised messages, one of contacts. Whatever CRM we pick or build later reads from that store. Nothing about the capture work has to wait on the CRM decision, and nothing gets redone if the CRM changes.</p>
+      <p><strong>CRM independence.</strong> The CRM selection is open, and a custom-built CRM is under consideration. The architecture therefore places a neutral message store between the capture layers and the CRM: one table of normalised messages and one table of contacts, owned by KASAMA®. All three layers write to that store. The CRM, whether adopted or built, reads from it. Capture work does not depend on the CRM decision, and a later change of CRM does not require re-capture.</p>
     </div>
   </section>
 
-  <!-- 3. The plan -->
+  <!-- 3. Phased plan -->
   <section id="plan">
     <div class="num">03</div>
-    <h2>The plan, phase by phase</h2>
+    <h2>Phased plan</h2>
 
     <div class="phase">
       <div class="n">0</div>
       <div>
         <h3>Scope, consent and ownership</h3>
-        <div class="who">Owner: Rikuo · Involves: Mohit, Shari</div>
+        <div class="who">Owner: Rikuo · Participants: Mohit, Shari</div>
         <ul>
-          <li>Confirm the two numbers and who owns each phone and Meta login.</li>
-          <li>Get written consent from Mohit and Shari to share their business chat history and ongoing messages with the CRM.</li>
-          <li>Decide how contacts are informed. A short line in the WhatsApp Business profile or an auto-reply is the simplest route.</li>
-          <li>Set the retention rule for message data. The CRM choice can stay open; see Decision 1.</li>
+          <li>Confirm the two phone numbers, the device holder for each, and the Meta login that will administer them.</li>
+          <li>Obtain written consent from each number holder to share business chat history and ongoing messages with the message store and CRM.</li>
+          <li>Define how contacts are informed. Options: a notice line in the WhatsApp Business profile, or an automated first-reply message.</li>
+          <li>Set the retention rule for message data. The CRM selection may remain open (see Decision 1).</li>
         </ul>
       </div>
     </div>
@@ -229,12 +228,12 @@
     <div class="phase">
       <div class="n">1</div>
       <div>
-        <h3>Prepare the phones and secure the history</h3>
+        <h3>Device preparation and history preservation</h3>
         <div class="who">Owner: Mohit, Shari · Support: Rikuo</div>
         <ul>
-          <li>Move each number from personal WhatsApp to the WhatsApp Business app, if not already there. Update the app to 2.24.17 or later.</li>
-          <li>Run a full chat backup to Google Drive or iCloud.</li>
-          <li><strong>Layer C now:</strong> export every customer chat older than six months (and any you cannot afford to lose) using <em>Export chat</em>. Store the files in a shared, access-controlled folder.</li>
+          <li>Move each number from personal WhatsApp to the WhatsApp Business app where not already done. Update the app to version 2.24.17 or later.</li>
+          <li>Complete a full chat backup to Google Drive or iCloud.</li>
+          <li>Execute Layer C: export every customer chat older than 180 days, and any chat considered business-critical, using <em>Export chat</em>. Store the files in an access-controlled shared folder.</li>
         </ul>
       </div>
     </div>
@@ -242,11 +241,11 @@
     <div class="phase">
       <div class="n">2</div>
       <div>
-        <h3>Set up Meta business assets</h3>
+        <h3>Meta business assets</h3>
         <div class="who">Owner: Rikuo</div>
         <ul>
           <li>Create or confirm the KASAMA® Meta Business Portfolio and complete business verification.</li>
-          <li>Create a WhatsApp Business Account (WABA) under it. Both numbers will attach here.</li>
+          <li>Create a WhatsApp Business Account (WABA) under the portfolio. Both numbers attach to this account.</li>
         </ul>
       </div>
     </div>
@@ -254,11 +253,11 @@
     <div class="phase">
       <div class="n">3</div>
       <div>
-        <h3>Choose a Solution Partner that supports Coexistence</h3>
+        <h3>Solution Partner selection</h3>
         <div class="who">Owner: Rikuo</div>
         <ul>
-          <li>Coexistence is only available through a Meta Solution Partner or Tech Provider. Shortlist two or three that explicitly list "Coexistence" or "WhatsApp Business app number onboarding" and offer a webhook or native CRM connector.</li>
-          <li>Selection criteria: Coexistence support, history sync included, webhook access to raw messages, pricing per conversation, and an existing integration with the chosen CRM.</li>
+          <li>Coexistence is available only through a Meta Solution Partner or Tech Provider. Shortlist two or three partners that explicitly list Coexistence or "WhatsApp Business app number onboarding".</li>
+          <li>Selection criteria: Coexistence support, history sync included, raw message webhook access, per-conversation pricing, and the ability to operate without a bundled CRM. Raw webhook access is weighted highest because the CRM is undecided.</li>
         </ul>
       </div>
     </div>
@@ -266,12 +265,12 @@
     <div class="phase">
       <div class="n">4</div>
       <div>
-        <h3>Onboard each number (Layer B happens here)</h3>
-        <div class="who">Owner: Partner + Mohit / Shari</div>
+        <h3>Number onboarding (Layer B executes here)</h3>
+        <div class="who">Owner: Solution Partner · Participants: Mohit, Shari</div>
         <ul>
-          <li>Each owner runs the partner's Embedded Signup on their phone: enter the number, receive the code in WhatsApp, tap <em>Connect to the Business Platform</em>, tap <em>Confirm</em> to share chat history, paste the code.</li>
-          <li>Keep the WhatsApp Business app open until the sync reaches 100 percent. The partner has 24 hours to pull history. Miss it and the number must be offboarded and onboarded again.</li>
-          <li>Do one number first as a pilot. Confirm message counts match before onboarding the second.</li>
+          <li>Each number holder completes the partner's Embedded Signup on their own device: enter the number, receive the code in WhatsApp, tap <em>Connect to the Business Platform</em>, tap <em>Confirm</em> to share chat history, enter the code.</li>
+          <li>The WhatsApp Business app remains open until sync progress reaches 100 percent. The partner has 24 hours to complete the history pull. If the window is missed, the number must be offboarded and onboarded again.</li>
+          <li>One number is onboarded first as a pilot. Message counts are verified before the second number is onboarded.</li>
         </ul>
       </div>
     </div>
@@ -279,13 +278,13 @@
     <div class="phase">
       <div class="n">5</div>
       <div>
-        <h3>Land the feed in a neutral message store (Layer A)</h3>
-        <div class="who">Owner: Rikuo / ScaleForge automation</div>
+        <h3>Message store and live feed (Layer A)</h3>
+        <div class="who">Owner: Rikuo · Build: ScaleForge automation</div>
         <ul>
-          <li>Point the partner's webhooks at a middleware layer (n8n is already in the workspace) that normalises each message: contact phone, direction, timestamp, text, media reference, source number.</li>
-          <li>Write every message to our own store (a simple database with a <code>messages</code> table and a <code>contacts</code> table). This is the source of truth, independent of any CRM.</li>
-          <li>Handle the history webhooks the same way, tagging them as "backfill" so reporting can tell live from historical.</li>
-          <li>Add a CRM sync step only once the CRM is chosen. If we build our own CRM, this store becomes its conversation layer directly. If we buy one, the sync step pushes to its API.</li>
+          <li>Partner webhooks are routed to a middleware layer (n8n, already available) that normalises each message: contact phone, direction, timestamp, text, media reference, source number.</li>
+          <li>Every message is written to the KASAMA®-owned store (a <code>messages</code> table and a <code>contacts</code> table). The store is the system of record for conversation data, independent of any CRM.</li>
+          <li>History webhooks are processed through the same path and tagged "backfill" so live and historical records remain distinguishable.</li>
+          <li>A CRM sync step is added only after the CRM is selected. For a custom-built CRM, the store becomes its conversation layer directly. For an adopted CRM, the sync step pushes to that product's API.</li>
         </ul>
       </div>
     </div>
@@ -293,11 +292,11 @@
     <div class="phase">
       <div class="n">6</div>
       <div>
-        <h3>Backfill the older history (Layer C)</h3>
-        <div class="who">Owner: Rikuo / ScaleForge automation</div>
+        <h3>Historical backfill (Layer C load)</h3>
+        <div class="who">Owner: Rikuo · Build: ScaleForge automation</div>
         <ul>
-          <li>Parse the exported .txt files into a clean CSV: date, time, sender, message. Strip system lines.</li>
-          <li>Load into the same message store against the matching contacts, tagged "historical import". De-duplicate anything that overlaps the Coexistence sync.</li>
+          <li>Exported .txt files are parsed into a clean CSV with date, time, sender and message. System lines are removed.</li>
+          <li>Records are loaded into the message store against matching contacts and tagged "historical import". Records overlapping the Coexistence sync are de-duplicated.</li>
         </ul>
       </div>
     </div>
@@ -305,12 +304,12 @@
     <div class="phase">
       <div class="n">7</div>
       <div>
-        <h3>Validate, then operate</h3>
+        <h3>Validation and operation</h3>
         <div class="who">Owner: Rikuo</div>
         <ul>
-          <li>Spot-check ten conversations end to end: phone → partner → message store (→ CRM once connected). Confirm counts, timestamps and direction.</li>
-          <li>Set operating rules: phones stay active (a primary device idle for about 14 days gets disconnected), app messages stay free, Cloud API-sent messages are billed by Meta.</li>
-          <li>Review access and retention quarterly.</li>
+          <li>Ten conversations are checked end to end: device → partner → message store (→ CRM once connected). Counts, timestamps and direction are confirmed.</li>
+          <li>Operating rules: devices remain active (a primary device idle for approximately 14 days is disconnected by Meta); messages sent from the app remain free; messages sent through the Cloud API are billed by Meta.</li>
+          <li>Access and retention are reviewed quarterly.</li>
         </ul>
       </div>
     </div>
@@ -321,16 +320,16 @@
     <div class="num">04</div>
     <h2>Known limits and risks</h2>
     <table>
-      <thead><tr><th>Limit</th><th>Impact</th><th>How we handle it</th></tr></thead>
+      <thead><tr><th>Limit</th><th>Impact</th><th>Mitigation</th></tr></thead>
       <tbody>
-        <tr><td>History sync covers 180 days only</td><td>Older conversations do not arrive automatically</td><td>Layer C manual export before onboarding</td></tr>
-        <tr><td>Sync is one-time, 24-hour window</td><td>A failed sync means offboard and redo</td><td>Pilot with one number; keep the app open during sync</td></tr>
-        <tr><td>Group chats are not synced</td><td>Any customer groups are missed</td><td>Export groups manually if they matter</td></tr>
-        <tr><td>Media IDs only for last 14 days</td><td>Older photos and documents arrive as text placeholders</td><td>Keep the phone backup; export key media by hand</td></tr>
-        <tr><td>Partner required</td><td>Adds a vendor and a monthly cost</td><td>Choose one with raw webhook access so the feed is not tied to any one CRM</td></tr>
-        <tr><td>Device inactivity disconnects the number</td><td>Feed stops silently</td><td>Monitor the <code>account_update</code> webhook and alert on disconnect</td></tr>
-        <tr><td>Advanced Chat Privacy can block exports</td><td>Layer C fails for those chats</td><td>Check the setting on each phone before exporting</td></tr>
-        <tr><td>Privacy and consent</td><td>Staff and customer messages become CRM data</td><td>Phase 0 consent, profile notice, retention rule, restricted CRM access</td></tr>
+        <tr><td>History sync covers 180 days only</td><td>Older conversations are not delivered automatically</td><td>Layer C manual export before onboarding</td></tr>
+        <tr><td>Sync is one-time, within a 24-hour window</td><td>A failed sync requires offboarding and re-onboarding</td><td>Pilot with one number; app kept open during sync</td></tr>
+        <tr><td>Group chats are not synced</td><td>Customer group conversations are missed</td><td>Manual export of groups where required</td></tr>
+        <tr><td>Media asset IDs only for the last 14 days</td><td>Older photos and documents arrive as placeholders</td><td>Device backup retained; key media exported manually</td></tr>
+        <tr><td>Solution Partner required</td><td>Adds a vendor and a recurring cost</td><td>Partner selected for raw webhook access, so the feed is not tied to a vendor CRM</td></tr>
+        <tr><td>Device inactivity disconnects the number</td><td>Feed stops without visible error</td><td>Monitor the <code>account_update</code> webhook and alert on disconnect</td></tr>
+        <tr><td>Advanced Chat Privacy can block export</td><td>Layer C fails for affected chats</td><td>Setting checked on each device before export</td></tr>
+        <tr><td>Privacy and consent</td><td>Staff and customer messages become stored business data</td><td>Phase 0 consent, profile notice, retention rule, restricted store and CRM access</td></tr>
       </tbody>
     </table>
   </section>
@@ -338,26 +337,26 @@
   <!-- 5. Decisions -->
   <section id="decisions">
     <div class="num">05</div>
-    <h2>Decisions needed before we start</h2>
+    <h2>Open decisions</h2>
     <ol class="decisions">
-      <li><b>Which CRM, or build our own?</b> Tentative for now, and that is fine. The capture layers and the message store do not depend on it. Three paths stay open: adopt an existing CRM (Apollo is connected to the workspace today), build a KASAMA® CRM on top of the message store, or run the store standalone until the choice is clear.</li>
-      <li><b>Which Solution Partner?</b> Shortlist on Coexistence support and raw webhook access. Because the CRM is undecided, prefer a partner that exposes raw message webhooks over one that only offers a built-in CRM connector.</li>
-      <li><b>Who owns the Meta Business Portfolio?</b> It should sit under KASAMA®, not a personal account.</li>
-      <li><b>Consent and notice wording.</b> One paragraph for Mohit and Shari, one line for the WhatsApp Business profile.</li>
-      <li><b>Timeline.</b> Phases 0–2 can run this week. Phase 4 should wait until the partner is signed and the exports are done.</li>
+      <li><b>1. CRM: adopt or build</b> Status: open. Three paths remain available: adopt an existing CRM (Apollo is currently connected to the workspace), build a KASAMA® CRM on the message store, or operate the store standalone until the selection is made. The capture layers and the message store proceed regardless.</li>
+      <li><b>2. Solution Partner</b> Status: open. Shortlist to be prepared on Coexistence support and raw webhook access. Approval: Rikuo.</li>
+      <li><b>3. Meta Business Portfolio ownership</b> Status: open. The portfolio should be held by KASAMA®, not by an individual account.</li>
+      <li><b>4. Consent and notice wording</b> Status: open. One paragraph for the two number holders; one line for the WhatsApp Business profile.</li>
+      <li><b>5. Timeline</b> Status: open. Phases 0–2 can proceed immediately. Phase 4 should not begin until the partner is contracted and all Layer C exports are complete.</li>
     </ol>
   </section>
 
   <!-- 6. Sources -->
   <section id="sources">
     <div class="num">06</div>
-    <h2>Sources checked</h2>
+    <h2>Sources</h2>
     <ul class="sources">
       <li>Meta, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users">Onboard WhatsApp Business app users (Coexistence)</a> — eligibility, flow, 180-day sync, 24-hour window, group exclusion, inactivity disconnects.</li>
-      <li>Meta, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/history/">History webhook reference</a> — sync phases, media 14-day rule, declined-consent error.</li>
+      <li>Meta, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/history/">History webhook reference</a> — sync phases, 14-day media rule, declined-consent error.</li>
       <li>Meta, <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started/migrate-existing-whatsapp-number-to-a-business-account/">Migrate an existing WhatsApp number to a Business Account</a> — standard route deletes history; partner route preserves it.</li>
       <li>360dialog, <a href="https://docs.360dialog.com/docs/waba-management/the-360-client-hub/embedded-signup/whatsapp-coexistence/coexistence-onboarding">Coexistence onboarding</a> — partner-side QR flow and history sharing step.</li>
-      <li>Klaviyo, <a href="https://help.klaviyo.com/hc/en-us/articles/40116568714523">Migrate your WhatsApp number to the API</a> — history is not transferred on the standard route; export first.</li>
+      <li>Klaviyo, <a href="https://help.klaviyo.com/hc/en-us/articles/40116568714523">Migrate your WhatsApp number to the API</a> — history is not transferred on the standard route.</li>
       <li>Timelines.ai, <a href="https://timelines.ai/how-to-export-and-backup-whatsapp-chats-and-why-for-businesses">Export and back up WhatsApp chats</a>; Periskope, <a href="https://periskope.app/content/whatsapp-export-chat">WhatsApp export chat</a> — export format and message caps (vendor figures, not Meta's).</li>
     </ul>
   </section>
@@ -367,7 +366,7 @@
 <footer>
   <div class="wrap">
     <div class="tagline">We are better together</div>
-    <div>KASAMA® · Internal operations document · Prepared 7 December 2026</div>
+    <div>KASAMA® · Internal operations document · 7 December 2026</div>
   </div>
 </footer>
 </body>
