@@ -179,7 +179,7 @@
       <span><b>Prepared by</b> ScaleForge Solutions</span>
       <span><b>Audience</b> Mohit, Shari</span>
       <span><b>Date</b> 8 December 2026</span>
-      <span><b>Version</b> 3.1</span>
+      <span><b>Version</b> 3.2</span>
     </div>
     <div class="tabs" role="tablist" aria-label="Plan views">
       <button class="tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
@@ -223,7 +223,8 @@
       <tbody>
         <tr><td>Projected</td><td>January 2027</td><td>February 2027</td></tr>
         <tr><td>What arrives</td><td>Everything still on the phone</td><td>New one-to-one messages as they are sent</td></tr>
-        <tr><td>Group chats</td><td>Yes, only the groups each person names</td><td>No. Named groups continue through backups</td></tr>
+        <tr><td>How fresh</td><td>Weekly, through a computer backup</td><td>Live</td></tr>
+        <tr><td>Group chats</td><td>Yes, only the groups each person names</td><td>No. Named groups continue through a monthly backup</td></tr>
         <tr><td>Private chats</td><td>Left out before anything is uploaded</td><td>Left out before anything is saved, after passing through Meta and its partner</td></tr>
         <tr><td>Effect on WhatsApp</td><td>One backup setting per phone</td><td>Same number, moved to the WhatsApp Business app</td></tr>
         <tr><td>Monthly fee</td><td>None for WhatsApp</td><td>From €49 per number</td></tr>
@@ -241,7 +242,7 @@
       <li><div><h3>Download the LinkedIn archive</h3><p>Request the larger archive from a computer and save the file. Due Wednesday 16 December.</p></div></li>
       <li><div><h3>Approve the data note</h3><p>One page covering what is stored, who can read it, which services process it, how AI is used and how a contact is removed.</p></div></li>
       <li><div><h3>Choose the chats</h3><p>List the WhatsApp groups to include and any private chats to leave out. No group is loaded by default.</p></div></li>
-      <li><div><h3>Join one backup session</h3><p>Between 14 and 18 December. About 45 minutes on a call for the iPhone, and a shorter setup for the Android phone.</p></div></li>
+      <li><div><h3>Join one backup session</h3><p>Between 14 and 18 December, about 45 minutes each on a call. Bring the iPhone and a Mac or Windows computer with space for a full phone backup.</p></div></li>
       <li><div><h3>Send voice notes on WhatsApp</h3><p>After a meeting, send a short voice note to the CRM's own WhatsApp number. It updates the right person's record and confirms in one line.</p></div></li>
       <li><div><h3>Move to live capture</h3><p>Switch to the WhatsApp Business app in January, after the history is safely loaded. Connect the number on a short call in February.</p></div></li>
     </ol>
@@ -307,13 +308,14 @@
     <div class="scroll"><table>
       <thead><tr><th>Route</th><th>Verdict</th><th>Coverage</th><th>Main constraint</th></tr></thead>
       <tbody>
-        <tr><td>Phone backup</td><td><span class="pill ok">Stage 1</span></td><td>All messages still on the phone, one-to-one and group</td><td>Relies on community-maintained tools that need updates when WhatsApp changes. The iPhone needs a computer</td></tr>
+        <tr><td>Phone backup</td><td><span class="pill ok">Stage 1</span></td><td>All messages still on the phone, one-to-one and group</td><td>Relies on community-maintained tools that need updates when WhatsApp or iOS changes. Each iPhone needs a computer</td></tr>
         <tr><td>Meta Coexistence</td><td><span class="pill ok">Stage 2</span></td><td>180 days of one-to-one chats, then live one-to-one messages</td><td>No groups. Needs the Business app and a Meta partner. Turns off disappearing messages, view once and live location in one-to-one chats. Disables broadcast lists. WhatsApp for Windows is not supported</td></tr>
         <tr><td>Manual chat export</td><td><span class="pill part">Gap filler</span></td><td>One chat at a time</td><td>Slow, and blocked in chats with Advanced Chat Privacy on</td></tr>
         <tr><td>Linked-device tools (QR code)</td><td><span class="pill no">Not used</span></td><td>Varies. folk, for example, syncs 12 months of direct chats and no groups</td><td>WhatsApp warns that linking an account to unofficial apps can lead to a ban</td></tr>
         <tr><td>New business number</td><td><span class="pill no">Not used</span></td><td>Only messages sent to the new number</td><td>Misses every existing conversation</td></tr>
       </tbody>
     </table></div>
+    <p><strong>Phones.</strong> The plan is based on both holders using an iPhone, to be confirmed with each holder before the backup sessions. The route also works on Android, where the backup is opened with a 64-digit key and can refresh daily.</p>
     <h3>Why history comes first</h3>
     <ul>
       <li>Coexistence supplies 180 days at most, once, and no groups.</li>
@@ -347,8 +349,7 @@
     <div class="scroll"><table>
       <thead><tr><th>Source</th><th>First load</th><th>Kept current by</th></tr></thead>
       <tbody>
-        <tr><td>WhatsApp, Android</td><td>Encrypted local backup, opened with the holder's 64-digit key</td><td>Daily job. From February, live feed for one-to-one chats and the daily job for named groups</td></tr>
-        <tr><td>WhatsApp, iPhone</td><td>Encrypted backup to the holder's computer, read on that computer</td><td>Weekly backup. From February, live feed for one-to-one chats and a monthly backup for named groups</td></tr>
+        <tr><td>WhatsApp, both iPhones</td><td>Encrypted backup to the holder's computer, read on that computer</td><td>Weekly backup. From February, live feed for one-to-one chats and a monthly backup for named groups</td></tr>
         <tr><td>Gmail</td><td>Read-only access from an agreed start date</td><td>Sync every 15 minutes</td></tr>
         <tr><td>LinkedIn</td><td>Full archive downloaded before 20 December</td><td>Quarterly archive for new connections and messages</td></tr>
         <tr><td>Existing contact list</td><td>One-time load</td><td>Not applicable</td></tr>
@@ -421,8 +422,8 @@
       <h3>WhatsApp backup test</h3>
       <div class="who"><b>Owner</b> Rikuo · <b>Build</b> ScaleForge · <b>Projected</b> 8 to 11 December</div>
       <ol>
-        <li>On an Android test phone, turn on WhatsApp's end-to-end encrypted backup and choose the 64-digit key, not a passkey.</li>
-        <li>Copy the backup file to a computer, open it with the key and read it with WhatsApp Chat Exporter.</li>
+        <li>On a test iPhone with a current iOS version, turn off WhatsApp's own end-to-end encrypted backup.</li>
+        <li>Make an encrypted backup to a computer, open it with its password and read it with WhatsApp Chat Exporter. Record the iOS version, backup size and time taken.</li>
         <li>Check one-to-one chats, group names, senders, time zones and contacts whose number is hidden.</li>
         <li>Check whether the file shows which chats have Advanced Chat Privacy on. If it does not, holders mark those groups by hand.</li>
         <li>Confirm that left-out chats are removed before upload, and that a second run adds no duplicates.</li>
@@ -439,9 +440,9 @@
         <li>Create the Gmail connection as an internal app in the KASAMA® Google Workspace, with read-only access.</li>
         <li>Load mail from the agreed date, leaving out newsletters, automated senders and internal mail.</li>
         <li>Start the 15-minute sync.</li>
-        <li>Hold the Android session after engineer review 1 passes. Turn on the encrypted backup with the 64-digit key and store the key in the secrets manager.</li>
-        <li>Hold the iPhone session on a call. The reading tool requires WhatsApp's own encrypted backup option to be off, so the holder agrees to that first.</li>
-        <li>Make an encrypted iPhone backup with the Apple Devices app or iTunes and keep its password in the secrets manager.</li>
+        <li>Confirm each holder's phone, computer and free disk space before the session.</li>
+        <li>Hold one session with each holder on a call, after engineer review 1 passes. The reading tool requires WhatsApp's own encrypted backup option to be off, so the holder agrees to that first.</li>
+        <li>Make an encrypted iPhone backup with Finder on a Mac, or the Apple Devices app or iTunes on Windows. Keep each backup password in the secrets manager.</li>
         <li>Register a new number for the bot that is not in use on WhatsApp, and submit the alert template for approval.</li>
       </ol>
       <div class="out">Output: email history on each person's record, both phone backups ready to load in January, and a working bot number.</div>
@@ -462,12 +463,13 @@
       <h3>WhatsApp load</h3>
       <div class="who"><b>Owner</b> Rikuo · <b>Participants</b> Mohit, Shari · <b>Projected</b> 4 to 8 January</div>
       <ol>
-        <li>Take a fresh backup of both phones.</li>
-        <li>Read each backup on a controlled computer and apply the include and leave-out lists there.</li>
+        <li>Take a fresh backup of both iPhones.</li>
+        <li>Read each backup on the holder's own computer and apply the include and leave-out lists there.</li>
         <li>Upload only the remaining text records, then delete the opened working files.</li>
         <li>Compare ten conversations with the phones: five recent and five older, including at least two groups.</li>
         <li>Complete engineer review 2 on key handling, file deletion and the real devices.</li>
-        <li>Record a pass or fail for each phone by 8 January. A pass allows the move to the Business app.</li>
+        <li>Obtain the Meta partner's written confirmation that live capture supports iPhone. Meta's documentation does not name phone types.</li>
+        <li>Record a pass or fail for each phone by 8 January. A pass and the partner's confirmation allow the move to the Business app.</li>
       </ol>
       <div class="out">Output: WhatsApp history in the CRM, with group names, and a written review note.</div>
     </div></div>
@@ -501,7 +503,7 @@
       <h3>Refresh, web view and handover</h3>
       <div class="who"><b>Owner</b> Rikuo · <b>Acceptance</b> Mohit, Shari · <b>Projected</b> 25 to 29 January</div>
       <ol>
-        <li>Start the daily Android job and the weekly iPhone refresh, both reading Business app backups.</li>
+        <li>Start the weekly refresh of both iPhones, reading Business app backups.</li>
         <li>Send an alert when a source stops updating.</li>
         <li>Release the web view: sign-in, search, person record, source health and LinkedIn upload.</li>
         <li>Test a database restore and a contact removal.</li>
@@ -521,7 +523,7 @@
         <li>Take a final backup, approve history sharing and start the one-time sync within 24 hours. Use it only to fill gaps.</li>
         <li>Compare three conversations, check that a left-out chat is not saved, and confirm that the bot still replies.</li>
         <li>From 22 February, connect the second number once the first has passed.</li>
-        <li>Reconnect computers through WhatsApp Web, and change the iPhone backup to monthly for named groups.</li>
+        <li>Reconnect computers through WhatsApp Web, and change both iPhone backups to monthly for named groups.</li>
       </ol>
       <div class="out">Output: new one-to-one messages in the CRM within one minute, on both numbers.</div>
     </div></div>
@@ -593,7 +595,7 @@
       <tbody>
         <tr><td>Backup test</td><td class="r">12–16 hours</td></tr>
         <tr><td>Loader, include and leave-out lists</td><td class="r">16–24 hours</td></tr>
-        <tr><td>Daily and weekly refresh, alerts</td><td class="r">12–16 hours</td></tr>
+        <tr><td>Weekly refresh and alerts</td><td class="r">12–16 hours</td></tr>
         <tr><td>Phone sessions and validation</td><td class="r">10–14 hours</td></tr>
         <tr><td>Live feed, filter and alerts</td><td class="r">20–28 hours</td></tr>
         <tr><td>Connecting and checking two numbers</td><td class="r">10–16 hours</td></tr>
@@ -612,12 +614,12 @@
         <tr><td>0 · Decisions and consent</td><td>Tue 8 Dec 2026</td><td>Mon 14 Dec 2026</td><td>None</td></tr>
         <tr><td>LinkedIn archives saved</td><td>Tue 8 Dec 2026</td><td>Wed 16 Dec 2026</td><td>Both account holders</td></tr>
         <tr><td>1 · Database and LinkedIn</td><td>Mon 7 Dec 2026</td><td>Fri 18 Dec 2026</td><td>KASAMA® accounts</td></tr>
-        <tr><td>2 · WhatsApp backup test</td><td>Tue 8 Dec 2026</td><td>Fri 11 Dec 2026</td><td>Android test phone</td></tr>
+        <tr><td>2 · WhatsApp backup test</td><td>Tue 8 Dec 2026</td><td>Fri 11 Dec 2026</td><td>Test iPhone and computer</td></tr>
         <tr><td>Meta business verification</td><td>Tue 8 Dec 2026</td><td>Wed 23 Dec 2026</td><td>KASAMA® login</td></tr>
         <tr><td>3 · Gmail, phone sessions, bot number</td><td>Mon 14 Dec 2026</td><td>Fri 18 Dec 2026</td><td>Data note, engineer review 1</td></tr>
         <tr><td>4 · First voice notes</td><td>Mon 21 Dec 2026</td><td>Fri 1 Jan 2027</td><td>Phases 1 and 3</td></tr>
         <tr><td>5 · WhatsApp load</td><td>Mon 4 Jan 2027</td><td>Fri 8 Jan 2027</td><td>Phases 0, 2 and 3</td></tr>
-        <tr><td>Both numbers on the Business app</td><td>Mon 11 Jan 2027</td><td>Wed 13 Jan 2027</td><td>Phase 5 passed</td></tr>
+        <tr><td>Both numbers on the Business app</td><td>Mon 11 Jan 2027</td><td>Wed 13 Jan 2027</td><td>Phase 5 passed, partner confirms iPhone support</td></tr>
         <tr><td>6 · One record per person</td><td>Mon 11 Jan 2027</td><td>Fri 15 Jan 2027</td><td>Phase 5</td></tr>
         <tr><td>7 · Full voice bot</td><td>Mon 18 Jan 2027</td><td>Fri 22 Jan 2027</td><td>Phases 4 and 6</td></tr>
         <tr><td>8 · Refresh and handover</td><td>Mon 25 Jan 2027</td><td>Fri 29 Jan 2027</td><td>Phases 5 to 7</td></tr>
@@ -637,8 +639,9 @@
     <div class="scroll"><table>
       <thead><tr><th>Risk</th><th>Impact</th><th>Response</th></tr></thead>
       <tbody>
-        <tr><td>WhatsApp changes its backup format</td><td>Refresh stops until the tool is updated</td><td>Alerts, retained original records and a named maintainer</td></tr>
-        <tr><td>The iPhone refresh is missed</td><td>Recent iPhone chats arrive late</td><td>Weekly reminder, with voice notes as the daily update</td></tr>
+        <tr><td>WhatsApp or iOS changes the backup format</td><td>Refresh stops until the tool is updated</td><td>Alerts, retained original records and a named maintainer</td></tr>
+        <tr><td>A weekly iPhone backup is missed</td><td>Recent chats on that phone arrive late</td><td>Weekly reminder, with voice notes as the daily update until live capture starts</td></tr>
+        <tr><td>The partner does not support live capture on iPhone</td><td>No live messages</td><td>Confirmed in writing before either number moves. Weekly backups continue</td></tr>
         <tr><td>A contact reacts to the business label or stored messages</td><td>Loss of trust</td><td>Holders tell close contacts first. A short notice is added to the business profile</td></tr>
         <tr><td>Meta's terms are applied more narrowly than expected</td><td>Live feed restricted or the number suspended</td><td>Legal check, message content only, and backups kept as the second route</td></tr>
         <tr><td>The live feed disconnects</td><td>New messages are missed</td><td>Disconnection alert, with the next backup filling the gap</td></tr>
@@ -660,9 +663,10 @@
         <tr><td>WhatsApp route</td><td>Phone backups for history and groups, then Coexistence for live capture</td><td>Mohit, Shari</td><td>Fri 11 Dec</td></tr>
         <tr><td>Voice note channel</td><td>WhatsApp, on a separate bot number</td><td>Mohit</td><td>Fri 11 Dec</td></tr>
         <tr><td>Business app and its changes</td><td>Each holder agrees in writing before the move</td><td>Mohit, Shari</td><td>Fri 8 Jan</td></tr>
+        <tr><td>iPhone support for live capture</td><td>Written confirmation from the partner before either number moves</td><td>Rikuo</td><td>Fri 8 Jan</td></tr>
         <tr><td>Meta partner</td><td>360dialog, subject to written confirmation of history sync and raw messages</td><td>Rikuo</td><td>Fri 5 Feb</td></tr>
         <tr><td>Data note</td><td>Approve before private messages are loaded</td><td>Mohit, Shari</td><td>Mon 14 Dec</td></tr>
-        <tr><td>iPhone backup setting</td><td>Turn off WhatsApp's own encrypted backup and use an encrypted computer backup</td><td>iPhone holder</td><td>Mon 14 Dec</td></tr>
+        <tr><td>iPhone backup setting</td><td>Turn off WhatsApp's own encrypted backup and use an encrypted computer backup</td><td>Mohit, Shari</td><td>Mon 14 Dec</td></tr>
         <tr><td>Retention</td><td>Keep history while the CRM is in use, review yearly and remove a contact on request</td><td>Mohit, Shari</td><td>Mon 14 Dec</td></tr>
         <tr><td>Groups and left-out chats</td><td>No groups unless named</td><td>Mohit, Shari</td><td>Fri 18 Dec</td></tr>
         <tr><td>Maintenance after handover</td><td>Named maintainer with agreed terms</td><td>Mohit, Rikuo</td><td>Fri 15 Jan</td></tr>
@@ -696,7 +700,7 @@
 <footer>
   <div class="wrap">
     <div class="tagline">We are better together</div>
-    <div>KASAMA® · Internal operations document · Version 3.1 · 8 December 2026</div>
+    <div>KASAMA® · Internal operations document · Version 3.2 · 8 December 2026</div>
   </div>
 </footer>
 
