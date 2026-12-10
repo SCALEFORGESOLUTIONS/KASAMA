@@ -7,46 +7,52 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="KASAMA® plan for one relationship CRM fed by WhatsApp, email, LinkedIn and voice notes.">
 <style>
+  @font-face{font-family:"Century Schoolbook Web";src:url("../assets/fonts/century-schoolbook-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Century Schoolbook Web";src:url("../assets/fonts/century-schoolbook-italic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:"Century Schoolbook Web";src:url("../assets/fonts/century-schoolbook-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-regular.otf") format("opentype");font-weight:400;font-display:swap}
+  @font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-medium.otf") format("opentype");font-weight:500;font-display:swap}
+  @font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-semibold.otf") format("opentype");font-weight:600;font-display:swap}
+  @font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-bold.otf") format("opentype");font-weight:700;font-display:swap}
+  @font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-extrabold.otf") format("opentype");font-weight:800 900;font-display:swap}
   :root{
-    --ink:#0F1626;
-    --charcoal:#1B2233;
-    --paper:#FAFAF7;
-    --text:#1A1D24;
-    --muted:#5C6270;
-    --line:#E3E1DA;
-    --gold:#D9A520;
-    --gold-deep:#B8880F;
-    --purple:#5B2C8A;
-    --blue:#1F6FBF;
-    --magenta:#C2185B;
+    --ink:#25113E;
+    --charcoal:#3C1667;
+    --paper:#FCFAFD;
+    --text:#1E1428;
+    --muted:#6B6074;
+    --line:#E6DEEC;
+    --gold:#D8A92B;
+    --gold-deep:#B07F12;
+    --purple:#4F1D88;
+    --blue:#1B6FC0;
+    --magenta:#D4007E;
     --ok:#2E7D4F;
     --warn:#B8880F;
     --no:#B23A3A;
-    --serif:"Century Schoolbook","New Century Schoolbook","Century","Georgia","Times New Roman",serif;
-    --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --serif:"Century Schoolbook Web","Century Schoolbook","New Century Schoolbook",Georgia,serif;
+    --sans:"Manrope",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(31,111,191,.35)}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(27,111,192,.35)}
   a:hover{border-bottom-color:var(--blue)}
   .meta a{color:#fff;border-bottom-color:var(--gold)}
-  code{font-size:.92em;background:#F1EFE8;padding:1px 5px;border-radius:3px}
+  code{font-size:.92em;background:#F4EFF9;padding:1px 5px;border-radius:3px}
 
   .stripe{display:grid;grid-template-columns:repeat(4,1fr);height:6px}
   .stripe i{display:block}
-  .stripe i:nth-child(1){background:var(--purple)}
-  .stripe i:nth-child(2){background:var(--blue)}
-  .stripe i:nth-child(3){background:var(--magenta)}
-  .stripe i:nth-child(4){background:var(--gold)}
+  .stripe i:nth-child(1){background:linear-gradient(90deg,#4F1D88,#7A1E5C)}
+  .stripe i:nth-child(2){background:linear-gradient(90deg,#0B3D91,#1B99D5)}
+  .stripe i:nth-child(3){background:linear-gradient(90deg,#A7005C,#FA0094)}
+  .stripe i:nth-child(4){background:linear-gradient(90deg,#CD981E,#F4D248)}
 
-  header.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--charcoal) 100%);color:#fff;padding:64px 24px 0}
+  header.hero{background:linear-gradient(160deg,rgba(37,17,62,.90) 0%,rgba(37,17,62,.96) 70%),url("../assets/kasama-pattern-purple.jpg") center/cover #25113E;color:#fff;padding:56px 24px 0}
   .wrap{max-width:920px;margin:0 auto}
-  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:44px}
-  .wordmark{font-family:var(--sans);font-weight:900;letter-spacing:-.02em;font-size:28px;line-height:1;color:#fff}
-  .wordmark sup{font-size:.45em;vertical-align:top;margin-left:2px;font-weight:600}
-  .brandrow img{height:52px;width:auto;background:#fff;padding:6px 10px;border-radius:4px}
-  .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .brandrow{display:flex;align-items:center;justify-content:flex-start;margin-bottom:52px}
+  .brandrow img{height:34px;width:auto;display:block}
+  .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.12;margin:12px 0 18px;max-width:16ch}
   .hero p.lede{font-size:19px;color:rgba(255,255,255,.82);max-width:62ch;margin:0 0 28px}
   .meta{display:flex;flex-wrap:wrap;gap:14px 32px;font-size:14px;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.14);padding-top:18px;padding-bottom:28px}
@@ -77,7 +83,7 @@
 
   table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:15px;background:#fff}
   th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
-  th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#F3F2EC}
+  th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;background:#F4EFF9}
   td:first-child{font-weight:600}
   td.r,th.r{text-align:right;white-space:nowrap}
   tr.total td{font-weight:700;background:#FBF6E4;border-top:2px solid var(--gold)}
@@ -125,14 +131,15 @@
   .sources li{margin-bottom:6px}
   .note{font-size:13.5px;color:var(--muted)}
 
-  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:36px 24px;font-size:14px}
+  footer{background:var(--ink);color:rgba(255,255,255,.72);padding:48px 24px;font-size:14px}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-  footer .tagline{font-family:var(--serif);font-size:18px;color:#fff}
+  footer .lockup{height:96px;width:auto;display:block}
 
   @media (max-width:760px){
     .grid3,.grid2,.timeline{grid-template-columns:1fr}
     .phase{grid-template-columns:48px 1fr}
-    .brandrow{flex-direction:column;align-items:flex-start}
+    .brandrow img{height:22px}
+    footer .lockup{height:72px}
     .tab{padding:14px 14px 13px;font-size:12.5px}
   }
   @media print{
@@ -170,8 +177,7 @@
 <header class="hero">
   <div class="wrap">
     <div class="brandrow">
-      <div class="wordmark">KASAMA<sup>®</sup></div>
-      <img src="../kasama-logo.png" alt="KASAMA® — We are better together" onerror="this.style.display='none'">
+      <img src="../assets/kasama-banner-white.png" alt="KASAMA®">
     </div>
     <div class="tag">Internal · Operations</div>
     <h1>WhatsApp and CRM plan</h1>
@@ -704,7 +710,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="tagline">We are better together</div>
+    <img class="lockup" src="../assets/kasama-logo-white-color.png" alt="KASAMA® — We are better together">
     <div>KASAMA® · Internal operations document · Version 3.3 · 10 December 2026</div>
   </div>
 </footer>
