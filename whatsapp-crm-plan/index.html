@@ -954,6 +954,7 @@
   keys(tabs);keys(subtabs);
   var h=location.hash.replace('#','');
   show(groupOf[h]?h:'report',false,false);
+  window.addEventListener("hashchange",function(){var k=location.hash.replace("#","");if(groupOf[k]){show(k,false,true);}});
 })();
 </script>
 </body>
