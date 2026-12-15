@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KASAMA® · WhatsApp and CRM plan</title>
+<title>KASAMA® · Relationship CRM: report and plan</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="KASAMA® plan for one relationship CRM fed by WhatsApp, email, LinkedIn and voice notes.">
 <style>
@@ -63,6 +63,14 @@
   .tab{appearance:none;background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);border:0;border-top:3px solid transparent;font:600 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:16px 22px 15px;cursor:pointer;border-radius:6px 6px 0 0}
   .tab:hover{color:#fff;background:rgba(255,255,255,.1)}
   .tab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-top-color:var(--gold)}
+  .group{display:none}
+  .group.active{display:block}
+  .subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 0;padding-bottom:0;border-bottom:1px solid var(--line)}
+  .subtab{appearance:none;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:12px 4px 11px;margin-right:18px;cursor:pointer}
+  .subtab:hover{color:var(--text)}
+  .subtab[aria-selected="true"]{color:var(--purple);border-bottom-color:var(--gold)}
+  .archive-note{margin:28px 0 0;padding:14px 18px;background:#F4EFF9;border-left:4px solid var(--purple);border-radius:0 6px 6px 0;font-size:15px}
+  .archive-note p{margin:0;max-width:none}
   .panel{display:none}
   .panel.active{display:block}
 
@@ -146,6 +154,8 @@
     header.hero,footer,.callout.strong,tr.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .tabs{display:none}
     .panel{display:block !important}
+    .group{display:block !important}
+    .subtabs{display:none}
     .panel+.panel{page-break-before:always}
     section{break-inside:avoid-page}
   }
@@ -180,23 +190,219 @@
       <img src="../assets/kasama-banner-white.png" alt="KASAMA®">
     </div>
     <div class="tag">Internal · Operations</div>
-    <h1>WhatsApp and CRM plan</h1>
-    <p class="lede">One KASAMA® relationship CRM, fed by WhatsApp, email, LinkedIn and voice notes. The Overview tab is for presentation. The Detailed plan tab holds every step, cost and projected date.</p>
+    <h1>Relationship CRM: report and plan</h1>
+    <p class="lede">One KASAMA® relationship CRM, starting with email. The Report tab shows where the build stands today. The Plan tab keeps the 8 December plan for reference.</p>
     <div class="meta">
       <span><b>Prepared by</b> ScaleForge Solutions</span>
       <span><b>Audience</b> Mohit, Shari</span>
-      <span><b>Date</b> 10 December 2026</span>
-      <span><b>Version</b> 3.3</span>
+      <span><b>Date</b> 15 December 2026</span>
+      <span><b>Version</b> 4.0</span>
       <span><b>CRM mock-up</b> <a href="https://claude.ai/artifact/34mfq1TC9jcT8VJ7E4e2Ey" target="_blank" rel="noopener">Open the prototype ↗</a></span>
     </div>
-    <div class="tabs" role="tablist" aria-label="Plan views">
-      <button class="tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
-      <button class="tab" role="tab" id="tab-details" aria-controls="details" aria-selected="false">Detailed plan</button>
+    <div class="tabs" role="tablist" aria-label="Page sections">
+      <button class="tab" role="tab" id="tab-g-report" aria-controls="g-report" aria-selected="true">Report · 15 Dec 2026</button>
+      <button class="tab" role="tab" id="tab-g-plan" aria-controls="g-plan" aria-selected="false">Plan · 8 Dec 2026 (archived)</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+
+<!-- ============================ REPORT · 15 DEC 2026 ============================ -->
+<div id="g-report" class="group active">
+<div class="subtabs" role="tablist" aria-label="Report views">
+  <button class="subtab" role="tab" id="tab-report" aria-controls="report" aria-selected="true">Summary</button>
+  <button class="subtab" role="tab" id="tab-full" aria-controls="full" aria-selected="false">Full report</button>
+</div>
+
+<!-- ---------- Summary ---------- -->
+<div id="report" class="panel active" role="tabpanel" aria-labelledby="tab-report">
+
+  <section>
+    <div class="num">Status · 15 December 2026</div>
+    <h2>Email-only CRM: built and set up, waiting on sign-off</h2>
+    <p>The first release reads Mohit's and Shari's kasama.is email only. WhatsApp and the voice-note bot are set aside. The software, the Google connection and the database are ready. No real email has been read yet.</p>
+    <div class="callout strong">
+      <p><strong>Next action:</strong> upgrade the database to Supabase Pro, approve the data handling note and pass engineer review 1. After that come the server, one Allow click each from Mohit and Shari, and the first load.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">01</div>
+    <h2>What we have</h2>
+    <div class="grid2">
+      <div class="card"><div class="k">Software</div><h4>CRM built and tested</h4><p>One record per person, merging with undo, contact removal, and a Gmail reader that checks for new mail every 15 minutes. 98 tests pass on made-up data.</p></div>
+      <div class="card"><div class="k">Google</div><h4>Gmail connection ready</h4><p>An internal KASAMA® app with read-only Gmail access. It can't send, delete or change anything. The Workspace already allows it.</p></div>
+      <div class="card"><div class="k">Database</div><h4>Supabase set up</h4><p>A KASAMA®-owned project in East US with the CRM tables loaded and checked. It's empty and on the Free plan.</p></div>
+      <div class="card"><div class="k">Preview</div><h4>Clickable prototype</h4><p>Shows search, person records, merges and the timeline on made-up people. <a href="https://claude.ai/artifact/34mfq1TC9jcT8VJ7E4e2Ey" target="_blank" rel="noopener">Open the prototype ↗</a></p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">02</div>
+    <h2>What we need</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>Why</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase Pro, about $25 a month</td><td>The Free plan pauses after a week of no use and has no backups</td><td>KASAMA®, card holder</td></tr>
+        <tr><td>Data handling note approved</td><td>Required before any real email is read</td><td>Mohit, Shari</td></tr>
+        <tr><td>Engineer review 1 passed</td><td>Independent check of hosting, keys and access</td><td>Named engineer</td></tr>
+        <tr><td>Start date for loading mail</td><td>Sets how far back the first load goes. Recommended: 1 January 2025</td><td>Mohit, Shari</td></tr>
+        <tr><td>Mailboxes in scope</td><td>Recommended: both kasama.is mailboxes, with Mohit's consulting mailbox left out</td><td>Mohit, Shari</td></tr>
+        <tr><td>Small server, about $5–15 a month</td><td>Runs the 15-minute mail check</td><td>KASAMA®, with ScaleForge</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="num">03</div>
+    <h2>How to do it</h2>
+    <ol class="steps">
+      <li><div><h3>Upgrade to Pro</h3><p>In Supabase, open the KASAMA organisation's billing page, choose Pro and add a card. About 5 minutes.</p></div></li>
+      <li><div><h3>Approve and decide</h3><p>Sign off the data handling note and engineer review 1, and confirm the start date and mailboxes. One short call.</p></div></li>
+      <li><div><h3>Set up the server</h3><p>ScaleForge sets up a small KASAMA®-owned server and adds the 15-minute schedule. About an hour.</p></div></li>
+      <li><div><h3>Allow access</h3><p>Mohit and Shari each click Allow once on Google's consent page. 2 minutes each.</p></div></li>
+      <li><div><h3>First load and check</h3><p>Mail loads from the agreed date. ScaleForge checks 30 emails by hand against Gmail and sends a test email to confirm it appears within 15 minutes.</p></div></li>
+    </ol>
+    <p class="note">Running cost for the email-only release: about $30–45 a month. The Full report tab holds the details and every check.</p>
+  </section>
+
+</div>
+
+<!-- ---------- Full report ---------- -->
+<div id="full" class="panel" role="tabpanel" aria-labelledby="tab-full">
+
+  <section>
+    <div class="num">R1</div>
+    <h2>Scope of the first release</h2>
+    <p>On 11 December Mohit asked to start with Gmail because the WhatsApp setup would take longer. The first release is now confirmed as email only.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Part</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Gmail, read-only</td><td><span class="pill ok">In scope</span></td><td>Mohit's and Shari's kasama.is mailboxes</td></tr>
+        <tr><td>WhatsApp history and live capture</td><td><span class="pill no">Set aside</span></td><td>The loader is built and stays unused. Phone sessions and Meta setup are not scheduled.</td></tr>
+        <tr><td>Voice-note bot</td><td><span class="pill no">Set aside</span></td><td>It depended on a WhatsApp number</td></tr>
+        <tr><td>LinkedIn and contact list</td><td><span class="pill part">To decide</span></td><td>Loaders are built. If LinkedIn may come back, download both archives by 16 December, before LinkedIn drops email, company and title from its export on 20 December.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="num">R2</div>
+    <h2>Software</h2>
+    <p>The code is in a private ScaleForge repository and moves to a KASAMA® login when one exists. All 98 tests pass on every change, using made-up data only.</p>
+    <h3>What the Gmail part does</h3>
+    <ul>
+      <li><b>Reads only.</b> It can read mail and nothing else. It can't send, delete or change labels.</li>
+      <li><b>Leaves out</b> newsletters and mailing lists, automated senders and auto-replies, calendar invites, mail only between kasama.is addresses, spam, drafts, chats, the promotions, social and forums tabs, and any email sent to more than 25 outside people.</li>
+      <li><b>Keeps</b> the new text of each email, with quoted replies and signatures removed in English and Spanish. The original is stored untouched alongside it. Attachments are not loaded.</li>
+      <li><b>Stores once.</b> An email that reached both Mohit and Shari is saved once.</li>
+      <li><b>Every 15 minutes</b> it picks up only new mail. If Gmail has lost its change history, it reloads from the day before the last good run, without duplicates.</li>
+      <li><b>Loses nothing.</b> A run with any error keeps its old position, so the next run tries again. Two runs for one mailbox never overlap.</li>
+    </ul>
+    <h3>Also built</h3>
+    <p>One record per person across sources, matching by email, phone and LinkedIn, merges that can be undone, contact removal that leaves only a scrambled marker so the person isn't loaded again, and a read-only database role.</p>
+  </section>
+
+  <section>
+    <div class="num">R3</div>
+    <h2>Google setup</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>Setting</th></tr></thead>
+      <tbody>
+        <tr><td>Google Cloud project</td><td>"KASAMA CRM", under the KASAMA® Workspace organisation</td></tr>
+        <tr><td>Gmail API</td><td>Enabled</td></tr>
+        <tr><td>App</td><td>"KASAMA CRM", audience <b>Internal</b>: only accounts in the KASAMA® Workspace can use it, and no Google review is needed</td></tr>
+        <tr><td>Access requested</td><td>Read-only Gmail, and nothing else</td></tr>
+        <tr><td>Login client</td><td>Desktop app, created. Its keys are in the password manager, not in any file or chat.</td></tr>
+        <tr><td>Google's data policy</td><td>Accepted for KASAMA® on 15 December</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Workspace check</h3>
+    <p>The Admin console allows the app as it stands: Gmail access is unrestricted, users may approve third-party apps, and internal apps are trusted. The KASAMA.IS and Administrators units inherit these settings. No change was made.</p>
+  </section>
+
+  <section>
+    <div class="num">R4</div>
+    <h2>Database setup</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>Setting</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase organisation</td><td>KASAMA, owned by the KASAMA® admin account. <span class="pill part">Free plan</span></td></tr>
+        <tr><td>Project</td><td>kasama-crm, East US (North Virginia). The database password is in the password manager.</td></tr>
+        <tr><td>Access rules</td><td>New tables are locked by default. CRM tables sit outside the public API.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Checks run on the live database</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>CRM tables created</td><td><span class="pill ok">12 of 12</span></td></tr>
+        <tr><td>Every table locked by row-level security</td><td><span class="pill ok">Pass</span></td></tr>
+        <tr><td>Merge, undo and removal functions present</td><td><span class="pill ok">Pass</span></td></tr>
+        <tr><td>Read-only role can read, can't change</td><td><span class="pill ok">Pass</span></td></tr>
+        <tr><td>Public API can't read CRM tables</td><td><span class="pill ok">Pass</span></td></tr>
+        <tr><td>Merge, undo and removal on two made-up people</td><td><span class="pill ok">Pass</span></td></tr>
+        <tr><td>Test rows removed, database empty</td><td><span class="pill ok">Pass</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="num">R5</div>
+    <h2>Steps to go live</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Step</th><th>Who</th><th>Time</th><th>Before</th></tr></thead>
+      <tbody>
+        <tr><td>1. Upgrade Supabase to Pro and add a card</td><td>KASAMA® card holder</td><td>5 min</td><td>Any real data</td></tr>
+        <tr><td>2. Approve the data handling note</td><td>Mohit, Shari</td><td>Short call</td><td>Step 5</td></tr>
+        <tr><td>3. Pass engineer review 1</td><td>Named engineer</td><td>1–2 hours</td><td>Step 5</td></tr>
+        <tr><td>4. Confirm start date and mailboxes</td><td>Mohit, Shari</td><td>Same call</td><td>Step 6</td></tr>
+        <tr><td>5. Set up the server and the 15-minute schedule</td><td>ScaleForge</td><td>About 1 hour</td><td>Step 6</td></tr>
+        <tr><td>6. Each mailbox owner clicks Allow</td><td>Mohit, Shari</td><td>2 min each</td><td>First load</td></tr>
+        <tr><td>7. First load, then check 30 emails by hand and send a test email</td><td>ScaleForge</td><td>1–2 hours</td><td>Daily use</td></tr>
+      </tbody>
+    </table></div>
+    <p>Either owner can withdraw access at any time in their Google Account, under Security, Third-party apps. The check then stops for that mailbox.</p>
+  </section>
+
+  <section>
+    <div class="num">R6</div>
+    <h2>Monthly cost, email-only release</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>Basis</th><th class="r">Low</th><th class="r">High</th></tr></thead>
+      <tbody>
+        <tr><td>Database</td><td>Supabase Pro list price</td><td class="r">$25</td><td class="r">$25</td></tr>
+        <tr><td>Server</td><td>Small KASAMA®-owned server, estimate</td><td class="r">$5</td><td class="r">$15</td></tr>
+        <tr><td>Backup storage</td><td>30 days of database copies, estimate</td><td class="r">$0</td><td class="r">$5</td></tr>
+        <tr class="total"><td>Projected monthly</td><td></td><td class="r">$30</td><td class="r">$45</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Google's Gmail access has no charge. WhatsApp and voice costs from the archived plan no longer apply.</p>
+  </section>
+
+  <section>
+    <div class="num">R7</div>
+    <h2>Not done yet</h2>
+    <ul>
+      <li>No real mailbox has been connected, so the live Google connection is untested.</li>
+      <li>The read view for Mohit and Shari isn't built. Until then, results are checked in the database.</li>
+      <li>The data handling note and engineer review 1 were due 14 December and are not yet confirmed.</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+
+<!-- ============================ PLAN · 8 DEC 2026 (ARCHIVED) ============================ -->
+<div id="g-plan" class="group">
+<div class="archive-note">
+  <p><strong>Archived plan, version 3.3 of 8 December 2026.</strong> Kept for reference. It still describes WhatsApp first; the current scope is in the Report tab.</p>
+</div>
+<div class="subtabs" role="tablist" aria-label="Archived plan views">
+  <button class="subtab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+  <button class="subtab" role="tab" id="tab-details" aria-controls="details" aria-selected="false">Detailed plan</button>
+</div>
 
 <!-- ============================ OVERVIEW ============================ -->
 <div id="overview" class="panel active" role="tabpanel" aria-labelledby="tab-overview">
@@ -706,38 +912,48 @@
   </section>
 
 </div>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <img class="lockup" src="../assets/kasama-logo-white-color.png" alt="KASAMA® — We are better together">
-    <div>KASAMA® · Internal operations document · Version 3.3 · 10 December 2026</div>
+    <div>KASAMA® · Internal operations document · Version 4.0 · 15 December 2026</div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
-  function show(id,push){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('aria-controls')===id?'true':'false');});
-    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+  // Top-level tabs pick a group (report or archived plan); sub-tabs pick a panel inside it.
+  var groupOf={report:'g-report',full:'g-report',overview:'g-plan',details:'g-plan'};
+  var firstOf={'g-report':'report','g-plan':'overview'};
+  var tabs=document.querySelectorAll('.tab'),subtabs=document.querySelectorAll('.subtab');
+  var groups=document.querySelectorAll('.group'),panels=document.querySelectorAll('.panel');
+  function show(id,push,scroll){
+    var g=groupOf[id]||groupOf[id='report'];
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('aria-controls')===g?'true':'false');});
+    groups.forEach(function(x){x.classList.toggle('active',x.id===g);});
+    subtabs.forEach(function(t){if(groupOf[t.getAttribute('aria-controls')]===g){t.setAttribute('aria-selected',t.getAttribute('aria-controls')===id?'true':'false');}});
+    panels.forEach(function(p){if(groupOf[p.id]===g){p.classList.toggle('active',p.id===id);}});
     if(push&&history.replaceState){history.replaceState(null,'','#'+id);}
-    window.scrollTo({top:document.querySelector('main').offsetTop-8,behavior:'smooth'});
+    if(scroll){window.scrollTo({top:document.querySelector('main').offsetTop-8,behavior:'smooth'});}
   }
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){show(t.getAttribute('aria-controls'),true);});
-    t.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        var arr=Array.prototype.slice.call(tabs),i=arr.indexOf(t),n=arr[(i+(e.key==='ArrowRight'?1:arr.length-1))%arr.length];
-        n.focus();n.click();
-      }
+  function keys(list){
+    list.forEach(function(t){
+      t.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+          var arr=Array.prototype.slice.call(list).filter(function(x){return x.parentNode===t.parentNode;});
+          var i=arr.indexOf(t),n=arr[(i+(e.key==='ArrowRight'?1:arr.length-1))%arr.length];
+          n.focus();n.click();
+        }
+      });
     });
-  });
-  var h=location.hash.replace('#','');
-  if(h==='details'||h==='overview'){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('aria-controls')===h?'true':'false');});
-    panels.forEach(function(p){p.classList.toggle('active',p.id===h);});
   }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(firstOf[t.getAttribute('aria-controls')],true,true);});});
+  subtabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'),true,true);});});
+  keys(tabs);keys(subtabs);
+  var h=location.hash.replace('#','');
+  show(groupOf[h]?h:'report',false,false);
 })();
 </script>
 </body>
