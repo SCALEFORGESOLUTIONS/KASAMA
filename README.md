@@ -5,8 +5,8 @@ https://scaleforgesolutions.github.io/KASAMA/
 
 | Page | Address | What it is |
 |---|---|---|
-| Release | `crm/release/` | PRD 2.0 (17 Dec 2026). The single source of truth for scope, releases, build options and cost. `crm/release/engineer-brief/` is the quote request for the engineer. |
-| Report | `crm/report/` | Report and plan 4.1 (17 Dec 2026). Where the build stands, what is needed and by when. The 8 Dec plan is an archived tab inside it. |
+| Release | `crm/release/` | PRD 2.1 (18 Dec 2026). The single source of truth for scope, releases, build options and cost. `crm/release/engineer-brief/` is the quote request for the engineer. |
+| Report | `crm/report/` | Report and plan 4.2 (18 Dec 2026). Where the build stands, what is needed and by when. The 8 Dec plan is an archived tab inside it. |
 | Staging | `crm/staging/` | The next draft of the release, while it is reviewed. Empty between versions. |
 | Archive | `archive/<page>-<version>-<date>/` | Previous versions, unchanged. |
 
